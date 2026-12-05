@@ -1,476 +1,373 @@
-# Tapza Care
+# Tripare AI --- Dog Breed Explorer
 
-## React Native Healthcare Appointment & Prescription Demo
+## Project Overview
 
-**Project type:** React Native CLI application\
-**Language:** TypeScript\
-**Platform focus:** Android\ios
-**Backend:** Mock API with local persistence\
-**React Native:** 0.81.5
+**Tripare AI -- Dog Breed Explorer** is a React Native CLI application
+built with TypeScript. It allows users to explore dog breeds, search and
+filter breed records, view breed details, and access previously
+synchronized data when the device is offline.
 
----
+The application uses the Dog API v2 as its data source and supports
+Android and iOS native project structures.
 
-## 1. Project Overview
-
-Tapza Care is a healthcare appointment and prescription demo built with
-React Native CLI and TypeScript. It demonstrates patient registration,
-doctor discovery, doctor details, appointment scheduling, booking
-history, prescription viewing, medicine-dose tracking, profile
-preferences, and reminder-related functionality.
-
-The app uses mock services and local persistence so that its main user
-journeys can be demonstrated without a live backend. It also includes
-configurable home content, theme selection, runtime language switching,
-and mock network settings.
-
-**Delivery status:** This is a demo/handover baseline. The known
-limitations in Section 8 must be considered before treating it as
-production-ready.
-
-## 2. Technology Stack
+## Technology Stack
 
 Area Technology
 
 ---
 
-Mobile framework React Native CLI 0.81.5
+Mobile framework React Native 0.81.5
 Language TypeScript
-Navigation React Navigation Native Stack
+JavaScript runtime React 19.1.0
+Navigation React Navigation 7
+Global state Zustand 5
+Server-state and request lifecycle TanStack Query 5
+HTTP client Axios
 Local persistence AsyncStorage
-API foundation Axios
-Localization i18next, react-i18next
-Safe area react-native-safe-area-context
-Android build Gradle / Android SDK
-
-### Recommended environment
-
-- Node.js 20.19.6 (package engine requirement: \>=20.19.0)
-- npm 11.6.x recommended
-- Java 17
-- Android Studio
-- Android SDK Platform 35 and compatible Build Tools
-- Android emulator or physical Android device
-
-## 3. Navigation and Screen Inventory
-
----
-
-Route Screen Purpose
-
----
-
-`Register` Registration First-time patient
-registration
-
-`Home` Home dashboard Main app entry point
-and configured content
-
-`Doctors` Doctor listing Browse/search doctors
-and specialty filtering
-
-`DoctorDetails` Doctor details View a selected
-doctor's information
-
-`Booking` Appointment booking Select date and
-available appointment
-slot
-
-`Bookings` My Bookings View saved demo
-bookings
-
-`Prescriptions` Prescriptions Browse patient
-prescriptions
-
-`PrescriptionDetails` Prescription details View prescription and
-medicine-dose
-information
-
-`Profile` Profile Edit profile,
-preferences, quick
-actions, mock settings
-
-`Reminders` Reminders Reminder-related demo
-screen
-
----
-
-The Home screen is the main navigation destination. The app can display
-a Home shortcut in the header of non-Home screens so that the user can
-return directly to the dashboard.
-
-## 4. Screen-by-Screen Functionality
-
-### 4.1 Register Screen (`Register`)
-
-**Purpose:** Collect the basic patient information required to enter the
-demo.
-
-**Fields and actions:** - Full name - Phone number - Date of birth -
-Gender - Address - Save/registration action
-
-**Behaviour:** - Required fields are validated before saving. - Phone
-validation checks for at least 10 digits. - The profile is saved locally
-through the storage service. - Successful registration completes the
-registration flow and opens the patient experience. - The form uses a
-keyboard-aware scroll container so the focused field can be brought into
-view while typing.
-
-**Persisted profile data:** full name, phone, address, date of birth,
-gender, and language. Email is not part of the current registration
-form.
-
-### 4.2 Home Screen (`Home`)
-
-**Purpose:** Main dashboard and entry point to healthcare features.
-
-**Described functionality:** - Loads home content through the
-configuration/mock service. - Supports Normal Day and Diwali
-configurations. - Displays configured sections in their configured
-order. - Provides entry points to doctor discovery and other app
-journeys. - Uses configuration-defined content and theme information
-where supplied by the config.
-
-**Section types described for this delivery:** 1. Hero 2. Specialties 3.
-Appointment 4. Doctors 5. Banner 6. Quick Actions
-
-The section names above reflect the current delivery description. They
-should not be assumed to match every section type in the larger original
-assignment specification without checking the source implementation.
-
-### 4.3 Doctors Screen (`Doctors`)
-
-**Purpose:** Help patients discover doctors.
-
-**Described functionality:** - Displays doctors supplied by mock
-data/services. - Supports specialty-based discovery. - Supports
-navigation to a selected doctor's details. - Accepts optional route
-parameters `specialty` and `query`.
-
-### 4.4 Doctor Details Screen (`DoctorDetails`)
-
-**Purpose:** Display the selected doctor's information before booking.
-
-**Route parameter:** `doctorId`.
-
-**User journey:** 1. Patient selects a doctor from the listing. 2. The
-app opens that doctor's details. 3. Patient can continue to the booking
-flow.
-
-Doctor information is supplied by the mock data/service layer.
-
-### 4.5 Booking Screen (`Booking`)
-
-**Purpose:** Demonstrate appointment scheduling.
-
-**Described functionality:** - Select an appointment date. -
-Load/display available slots from the mock service. - Select an
-available slot. - Confirm a booking. - Handle duplicate/conflicting
-booking attempts through mock conflict handling.
-
-**Optional route parameters:** `doctorId`, `serviceId`, `serviceName`,
-and `feeInr`.
-
-A real server-side booking API is still required for authoritative
-availability and concurrency control.
-
-### 4.6 Bookings Screen (`Bookings`)
-
-**Purpose:** Display the patient's demo appointment bookings.
-
-**Described functionality:** - Shows bookings created through the demo
-booking flow. - Uses the mock booking service and local persistence
-layer.
-
-### 4.7 Prescriptions Screen (`Prescriptions`)
-
-**Purpose:** Display the patient's available prescriptions.
-
-**Described functionality:** - Shows the prescription list from mock
-data/services. - Allows a patient to open an individual prescription. -
-Navigates to Prescription Details.
-
-### 4.8 Prescription Details Screen (`PrescriptionDetails`)
-
-**Purpose:** Show details of a selected prescription.
-
-**Route parameter:** `prescriptionId`.
-
-**Described functionality:** - Displays the selected prescription. -
-Shows medicine and dose information from mock prescription data. -
-Supports medicine-dose completion. - Persists dose completion state
-locally.
-
-This is a demo tracking flow, not a clinical medication-management
-system and not a source of medical advice.
-
-### 4.9 Profile Screen (`Profile`)
-
-**Purpose:** Central location for patient profile information and app
-preferences.
-
-**Profile management:** - Displays saved patient information. - Provides
-an Edit Profile mode. - Saves profile changes locally. - Current profile
-format uses a single Full Name field; email is not included in the
-current form.
-
-**Quick actions:** - Navigate to Bookings. - Navigate to
-Prescriptions. - Navigate to Reminders.
-
-**Appearance:** - Light theme. - Dark theme. - System theme (as
-supported by the theme provider).
-
-**Language:** - English (`en`). - Hindi (`hi`). - Telugu (`te`). -
-Runtime language changes through i18next. - Selected language is saved
-with the patient profile.
-
-**Mock/developer settings:** - Slow network simulation. - Request
-failure simulation. - Empty-list simulation.
-
-**Account action:** - Logout removes the locally stored patient profile
-and returns the app to registration.
-
-### 4.10 Reminders Screen (`Reminders`)
-
-**Purpose:** Provide the reminder-related area of the demo.
-
-**Current implementation boundary:** - Reminder preferences/data are
-persisted locally by the reminder service. - OS-level scheduled
-notifications are not implemented in this delivery.
-
-The Reminders screen must therefore not be represented as proof that
-Android notifications are scheduled or delivered.
-
-## 5. Mock Services and Local Persistence
-
-The demo uses a mock service layer so the application flows can run
-without a production API.
-
-**Described capabilities:** - Configurable mock network latency. -
-Configurable request-failure behaviour. - Configurable empty-list
-behaviour. - Home configuration caching. - Local patient profile
-persistence. - Local booking persistence. - Local prescription-dose
-completion persistence. - Axios client foundation for future API
-integration.
-
-### Mock settings
-
-Setting Purpose
-
----
-
-Slow Network Simulates slower service responses
-Fail Requests Enables mock request failures
-Empty Lists Simulates empty list responses
-
-These settings are intended for development/demo use, not production
-operation.
-
-## 6. Setup -- Windows PowerShell
-
-### Prerequisites
-
-Install Node.js 20.19.6, npm 11.6.x (recommended), Java 17, Android
-Studio, Android SDK Platform 35 and compatible Build Tools. Configure an
-Android emulator or physical device.
-
-Set `ANDROID_HOME` to the Android SDK directory and add these folders to
-Windows `Path`:
-
-- `%ANDROID_HOME%\platform-tools`
-- `%ANDROID_HOME%\emulator`
-
-### Install dependencies
-
-Run from the project root:
-
-```powershell
-cd TapzaCare
-Copy-Item .env.example .env
-npm install
-npx react-native doctor
-```
-
-Review the doctor output and resolve any missing Java, SDK, or device
-configuration.
-
-### Start Metro
-
-Terminal 1:
-
-```powershell
-npm start
-```
-
-### Run Android
-
-Terminal 2:
-
-```powershell
-npm run android
-```
-
-## 7. Validation and APK Build
-
-### TypeScript
-
-```powershell
-npm run typecheck
-```
-
-### Tests
-
-```powershell
-npm test
-```
-
-### Lint
-
-```powershell
-npm run lint
-```
-
-### Debug APK
-
-From the project root:
-
-```powershell
-cd android
-.\gradlew.bat assembleDebug
-```
-
-Expected output:
+Network status NetInfo
+UI graphics React Native SVG, Linear Gradient, Lucide React Native
+Localization foundation i18next, react-i18next
+Testing Jest
+Code quality ESLint, TypeScript
+
+## Main Features
+
+### Breed Explorer
+
+- Fetches dog breed records from Dog API v2.
+- Requests records in pages of 48.
+- Uses API pagination metadata to determine the available pages.
+- Combines results and removes duplicate records using breed UUIDs.
+- Sorts the breed collection by name.
+- Displays breeds in a virtualized, grouped list.
+
+### Search and Filters
+
+- Debounced search across breed names and alternative names.
+- Filter by breed group.
+- Multi-select size filters.
+- Multi-select coat filters.
+- Hypoallergenic filter.
+- Trait-based filtering using numeric thresholds.
+
+### Breed Details
+
+- Breed overview information.
+- Visual trait scales.
+- Breed images and gallery.
+- Image attribution information where supplied by the API.
+
+### Offline-First Data
+
+- Reads the previously saved breed snapshot when the app starts.
+- Displays cached breed data while network synchronization takes
+  place.
+- Detects network connectivity changes.
+- Synchronizes data after connectivity returns.
+- Keeps the last successfully saved snapshot when a refresh does not
+  complete successfully.
+- Displays synchronization status in the interface.
+
+## Data Source
+
+The application uses **Dog API v2**.
+
+Default API base URL:
 
 ```text
-android\app\build\outputs\apk\debug\app-debug.apk
+https://dogapi.dog/api/v2
 ```
 
-Treat the APK as built only after Gradle completes successfully and the
-output file is present.
+The API base URL can be configured through the `DOG_API_BASE_URL`
+environment variable. See `.env.example`.
 
-## 8. Known Limitations and Delivery Status
+The application requests 48 records per page and follows the pagination
+metadata returned by the API. The data model uses UUIDs as record
+identifiers and retains group relationships as IDs.
 
-### 8.1 Native Android scaffold
+## Application Architecture
 
-The delivered Android Gradle files are a minimal scaffold, not an
-official React Native CLI-generated native wrapper. The Android build is
-therefore not confirmed as ready.
+The application separates the user interface, API communication, local
+persistence, synchronization, navigation, and application state.
 
-In a network-enabled environment, generate the native project:
-
-```powershell
-cd ..
-npx @react-native-community/cli@latest init TapzaCare --version 0.81.5 --skip-install
+```mermaid
+flowchart TD
+    A[Dog API v2] --> B[Axios API Service]
+    B --> C[Paginated Breed and Group Data]
+    C --> D[Normalize and Deduplicate]
+    D --> E[AsyncStorage Snapshot]
+    E --> F[Zustand Store]
+    F --> G[Breed List and Detail Screens]
+    B --> H[TanStack Query Detail Refresh]
+    I[NetInfo Connectivity] --> J[Sync Service]
+    J --> B
 ```
 
-Then merge this delivery's application source, package configuration,
-entry point, configuration, and documentation into the generated native
-project.
+### Startup and Synchronization Flow
 
-**Do not overwrite the newly generated `android/` directory with the
-minimal scaffold.**
+1.  The application starts and hydrates the versioned local snapshot
+    from AsyncStorage.
+2.  Cached breed data becomes available through the Zustand store.
+3.  Network connectivity is observed through NetInfo.
+4.  The synchronization service requests breed pages and group data.
+5.  Pagination metadata determines how many pages are needed.
+6.  Breed records are merged and deduplicated using UUIDs.
+7.  A complete refreshed snapshot is persisted.
+8.  Pull-to-refresh and network reconnection use the same
+    synchronization flow.
+9.  Detail data can be refreshed independently while cached content
+    remains available.
 
-The native bootstrap step is required before treating the project as
-Android build-ready.
+## State Management
 
-### 8.2 Backend
+### Zustand
 
-- No production backend URL or credentials were supplied.
-- Mock services are active for the described demo flows.
-- Axios is a client foundation.
-- A production API mode or complete real-backend integration is not
-  confirmed.
+Zustand stores the normalized offline application snapshot.
 
-### 8.3 Reminders
+The persisted snapshot contains:
 
-- Reminder preferences/data are stored locally.
-- Android OS-level scheduled notifications are not implemented.
+- `breeds`: a map of breed UUIDs to breed records.
+- `groups`: a map of group UUIDs to group records.
+- `syncedAt`: the time of the last successful synchronization.
 
-### 8.4 UI and device verification
+### TanStack Query
 
-The following are not included or not confirmed: - Actual booking
-success animation. - Dedicated skeleton-loading component. - Screenshot
-evidence. - Emulator screen recording. - Physical-device test evidence.
+TanStack Query manages request lifecycle and detail refresh behavior.
+Transient loading and error states remain separate from the persisted
+domain snapshot.
 
-### 8.5 API contract
+## Local Storage
 
-The exact original assignment API schema was not attached to the
-delivery description. The mock service contract must be checked against
-the assignment specification before claiming exact API compatibility.
-
-## 9. Suggested Source Structure
-
-The following is a logical overview of the described application
-structure. Confirm exact filenames and additional files against the
-actual project directory.
+AsyncStorage stores a versioned JSON snapshot under:
 
 ```text
-TapzaCare/
-├── android/
+@tripare/cache/v1
+```
+
+The snapshot is written after the synchronization process has completed
+successfully. This keeps the previous saved data available while a new
+refresh is in progress.
+
+For a future dataset with more complex local queries or larger storage
+requirements, SQLite with indexed columns and transactional updates is a
+possible storage evolution.
+
+## API and Network Layer
+
+Axios is used for HTTP communication. The API layer handles request
+configuration, timeout behavior, response parsing, and bounded retry
+behavior.
+
+The synchronization process: - Requests 48 breed records per page. -
+Uses pagination metadata instead of relying on a fixed page count. -
+Fetches pages in bounded batches. - Deduplicates records by UUID. -
+Persists a complete snapshot after successful retrieval.
+
+## Image Handling
+
+The list uses thumbnail image variants to keep list rows lightweight.
+Detail screens use medium or large image variants for the hero image and
+gallery.
+
+Images are loaded through React Native's native image pipeline. The
+application does not eagerly download every image variant for every
+breed. Native image cache eviction is managed by the platform.
+
+## Navigation and Screens
+
+The application uses React Navigation native stack navigation.
+
+Main screens and UI components include:
+
+- `BreedListScreen` --- breed collection, search, filters, grouping,
+  and refresh.
+- `BreedDetailScreen` --- breed overview, traits, and image gallery.
+- `BreedCard` --- reusable breed list item.
+- `SyncBanner` --- synchronization and connectivity status.
+- `AppErrorBoundary` --- application-level rendering error boundary.
+
+## Project Structure
+
+```text
+tripare-dog-breeds/
+├── android/                    # Android native project
+├── ios/                        # iOS native project
+├── docs/
+│   ├── ARCHITECTURE.md          # Application architecture
+│   ├── DECISIONS.md             # Technical decisions
+│   ├── PERFORMANCE.md           # Performance targets and measurement guide
+│   └── evidence/                # Screenshots and profiling evidence
 ├── src/
 │   ├── components/
-│   │   └── ui.tsx
-│   ├── data/
-│   │   └── mock configuration and data
-│   ├── i18n/
-│   │   └── localization and translations
+│   │   ├── AppErrorBoundary.tsx
+│   │   ├── BreedCard.tsx
+│   │   └── SyncBanner.tsx
+│   ├── navigation/
+│   │   ├── RootNavigator.tsx
+│   │   └── types.ts
 │   ├── screens/
-│   │   ├── RegisterScreen.tsx
-│   │   ├── HomeScreen.tsx
-│   │   ├── DoctorsScreen.tsx
-│   │   ├── DoctorDetailsScreen.tsx
-│   │   ├── BookingScreen.tsx
-│   │   ├── BookingsScreen.tsx
-│   │   ├── PrescriptionsScreen.tsx
-│   │   ├── PrescriptionDetailsScreen.tsx
-│   │   ├── ProfileScreen.tsx
-│   │   └── RemindersScreen.tsx
+│   │   ├── BreedDetailScreen.tsx
+│   │   └── BreedListScreen.tsx
 │   ├── services/
-│   │   ├── apiClient.ts
-│   │   ├── mockApi.ts
-│   │   ├── reminderService.ts
-│   │   └── storage.ts
-│   ├── theme/
-│   └── types/
+│   │   ├── api.ts
+│   │   ├── storage.ts
+│   │   └── syncService.ts
+│   ├── store/
+│   │   └── breedStore.ts
+│   ├── types/
+│   │   └── dog.ts
+│   ├── utils/
+│   │   ├── breedFilters.ts
+│   │   └── time.ts
+│   └── __tests__/
+│       └── breedFilters.test.ts
 ├── App.tsx
-├── index.js
 ├── package.json
+├── tsconfig.json
+├── .env.example
 └── README.md
 ```
 
-## 10. Handover and Test Checklist
+## Development Requirements
 
-- [ ] Confirm Node.js and Java versions.
-- [ ] Run `npm install`.
-- [ ] Run `npx react-native doctor`.
-- [ ] Generate/verify the official React Native native project
-      scaffold.
-- [ ] Confirm Android SDK and emulator/device configuration.
-- [ ] Run `npm run typecheck`.
-- [ ] Run `npm test`.
-- [ ] Run `npm run lint`.
-- [ ] Launch on an Android emulator or physical device.
-- [ ] Test registration and local profile persistence.
-- [ ] Test Home configuration switching.
-- [ ] Test doctor listing, specialty discovery, and doctor details.
-- [ ] Test date/slot selection and booking conflict handling.
-- [ ] Test Bookings and prescription flows.
-- [ ] Test medicine-dose completion persistence.
-- [ ] Test profile editing, theme switching, and language switching.
-- [ ] Test mock network settings.
-- [ ] Communicate reminder/notification limitations.
-- [ ] Capture screenshots and an emulator/device recording if required
-      by the assignment.
+- Node.js 20.19 or later.
+- JDK 17 for Android development.
+- Android Studio and Android SDK for Android.
+- macOS, Xcode, and CocoaPods for iOS development.
 
-## 11. Project Summary
+iOS builds require macOS and Xcode.
 
-Tapza Care demonstrates a multi-screen healthcare appointment and
-prescription experience using React Native CLI, TypeScript, mock
-services, and local persistence. The described demo includes
-registration, a configurable home dashboard, doctor discovery,
-appointment booking, booking history, prescription viewing,
-medicine-dose tracking, profile preferences, and reminder-related
-functionality.
+## Installation and Run
 
-It is suitable as a **demo and project handover baseline**, subject to
-the native Android scaffold, backend integration, notification
-implementation, and device-verification limitations documented above.
+### 1. Install dependencies
+
+```bash
+npm install
+```
+
+### 2. Configure environment
+
+Copy `.env.example` to `.env` if you want to configure the API base URL.
+
+The app includes a default public API base URL, so this configuration is
+optional.
+
+### 3. Start Metro
+
+```bash
+npm start
+```
+
+### 4. Run on Android
+
+In another terminal:
+
+```bash
+npm run android
+```
+
+### 5. Run on iOS
+
+On macOS:
+
+```bash
+cd ios
+pod install
+cd ..
+npm run ios
+```
+
+## Useful Commands
+
+Command Purpose
+
+---
+
+`npm start` Start Metro
+`npm run android` Build and run on Android
+`npm run ios` Build and run on iOS
+`npm run typecheck` Run TypeScript checks
+`npm test` Run Jest tests
+`npm run lint` Run ESLint
+
+## Testing
+
+The project includes Jest tests for breed filtering utilities.
+
+Run the test suite:
+
+```bash
+npm test
+```
+
+Run TypeScript checks:
+
+```bash
+npm run typecheck
+```
+
+Run lint checks:
+
+```bash
+npm run lint
+```
+
+## Performance Approach
+
+The application uses several techniques to support a responsive breed
+list:
+
+- `SectionList` for virtualized grouped rendering.
+- Memoized breed list rows.
+- Thumbnail images in list cells.
+- Limited metadata in each list row.
+- Bounded API page concurrency.
+- Cached data for warm application launches.
+- Narrow Zustand selectors to reduce unnecessary screen updates.
+
+### Performance Measurement
+
+Record measurements on representative physical devices or simulators.
+The project documentation uses these targets:
+
+Metric Target
+
+---
+
+Warm cached launch to interactive Under 3 seconds
+Sustained list scrolling 60 FPS
+Memory under normal use Under 150 MB
+Android release package size Record actual result
+iOS archive size Record actual result
+
+These are targets, not measured results. Add actual measurements and
+unedited screenshots to `docs/evidence/` and update
+`docs/PERFORMANCE.md`.
+
+## Submission Evidence
+
+Capture the following from a real device or simulator:
+
+1.  Breed list in light appearance.
+2.  Breed list in dark appearance.
+3.  Active search and filters.
+4.  Breed detail with traits and credited gallery.
+5.  Offline status with cached data visible.
+6.  Memory profiling during sustained list scrolling.
+
+Do not use simulated or fabricated profiler measurements.
+
+## Technical Decisions
+
+- React Native CLI provides explicit Android and iOS native projects.
+- Zustand holds the normalized offline domain snapshot.
+- TanStack Query manages transient request and detail refresh state.
+- AsyncStorage provides a simple versioned cross-platform persistence
+  layer.
+- API pagination metadata determines the page count.
+- UUIDs are used to deduplicate breed records.
+- List and detail screens request different image sizes to limit
+  unnecessary image loading.
+
+For more details, see: - `docs/ARCHITECTURE.md` - `docs/DECISIONS.md` -
+`docs/PERFORMANCE.md`
