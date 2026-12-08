@@ -31,3 +31,5 @@ describe('filterBreeds', () => {
     expect(filterBreeds([make('Beagle')], '', defaultFilters)).toHaveLength(1);
   });
 });
+
+export const sortOptions = ['A to Z', 'Z TO A'];

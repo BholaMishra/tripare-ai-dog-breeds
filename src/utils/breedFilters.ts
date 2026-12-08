@@ -67,3 +67,17 @@ export function groupBreeds(
     data: items,
   }));
 }
+
+export type BreedSortOrder = 'A to Z' | 'Z to A';
+
+export function sortBreeds(breeds: Breed[], order: BreedSortOrder): Breed[] {
+  return [...breeds].sort((a, b) => {
+    const result = a.attributes.name.localeCompare(
+      b.attributes.name,
+      undefined,
+      { sensitivity: 'base' },
+    );
+
+    return order === 'A to Z' ? result : -result;
+  });
+}

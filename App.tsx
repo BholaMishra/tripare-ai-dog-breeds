@@ -12,6 +12,7 @@ import { RootNavigator } from './src/navigation/RootNavigator';
 import { useBreedStore } from './src/store/breedStore';
 import { syncBreeds } from './src/services/syncService';
 import { AppErrorBoundary } from './src/components/AppErrorBoundary';
+import { ThemeProvider } from './src/theme/ThemeContext';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -44,18 +45,24 @@ export default function App() {
   return (
     <SafeAreaProvider>
       <QueryClientProvider client={queryClient}>
-        <View style={{ flex: 1, backgroundColor: '#ffffff' }}>
-          <NavigationContainer
-            theme={scheme === 'dark' ? DarkTheme : DefaultTheme}
+        <ThemeProvider>
+          <View
+            style={{
+              flex: 1,
+            }}
           >
-            <StatusBar
-              barStyle={scheme === 'dark' ? 'light-content' : 'dark-content'}
-            />
-            <AppErrorBoundary>
-              <RootNavigator />
-            </AppErrorBoundary>
-          </NavigationContainer>
-        </View>
+            <NavigationContainer
+              theme={scheme === 'dark' ? DarkTheme : DefaultTheme}
+            >
+              <StatusBar
+                barStyle={scheme === 'dark' ? 'light-content' : 'dark-content'}
+              />
+              <AppErrorBoundary>
+                <RootNavigator />
+              </AppErrorBoundary>
+            </NavigationContainer>
+          </View>
+        </ThemeProvider>
       </QueryClientProvider>
     </SafeAreaProvider>
   );
