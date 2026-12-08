@@ -30,7 +30,6 @@ export const BreedCard = React.memo(({ breed, onPress }: BreedCardProps) => {
         borderColor: colors.border,
       }}
     >
-      {/* Breed Image */}
       <Image
         source={{ uri: image }}
         style={{
@@ -41,15 +40,12 @@ export const BreedCard = React.memo(({ breed, onPress }: BreedCardProps) => {
         }}
         resizeMode="cover"
       />
-
-      {/* Breed Information */}
       <View
         style={{
           marginLeft: 12,
           flex: 1,
         }}
       >
-        {/* Breed Name */}
         <Text
           style={{
             fontSize: 16,
@@ -59,8 +55,6 @@ export const BreedCard = React.memo(({ breed, onPress }: BreedCardProps) => {
         >
           {breed.attributes.name}
         </Text>
-
-        {/* Coat and Hypoallergenic */}
         <Text
           style={{
             marginTop: 5,
@@ -72,8 +66,6 @@ export const BreedCard = React.memo(({ breed, onPress }: BreedCardProps) => {
             ? 'Hypoallergenic'
             : 'Not hypoallergenic'}
         </Text>
-
-        {/* Description */}
         <Text
           numberOfLines={2}
           style={{
